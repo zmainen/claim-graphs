@@ -689,7 +689,8 @@ node per study's observation, never pooled; the pooled nodes are errors.*
   signature-match finding". In the graph no Cited evidence touches an alternative, so the record and
   the graph disagree.
 
-**6. A qualifying null is drawn as support.**
+**6. A qualifying null is drawn as support.** *Open: see D4, a relation for results that limit
+a claim.*
 - E39 (e_grbs_indiv), the null "signature match did not track individual effects", is drawn as
   `supports` F15, with its qualifying role stated only in notes (hand.py:342).
 - C 2026-10-07T19:53 classed exactly this result as "A null that weakens … `opposes` (or qualifies)".

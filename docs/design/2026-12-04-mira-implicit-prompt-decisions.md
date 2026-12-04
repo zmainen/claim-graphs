@@ -80,3 +80,33 @@ that has been raised but not answered.
     the node's content.
   - This keeps the community rule rather than reversing it.
 - **Draft:** new change 9.3. Part 3, item 10 is marked resolved.
+
+## D4 — A relation for results that limit a claim (2026-12-04)
+
+- **Question:** E39 ("the signature match did not correlate with individual behavioural guilt
+  effects") is drawn as supporting F15 (the activation patterns resembled the published guilt
+  signature). It neither supports nor contradicts F15. What it limits is the inference from F15 to
+  H2. Do we need an edge type, something like "limiting", and how would the extraction describe it?
+- **Ruling:** none yet. Zach raised the question; the analysis below is Claude's.
+- **Status:** open.
+- **Reasoning so far:**
+  - **The relation is real.** Some results narrow where a claim holds, or how far it can be
+    inferred, without contradicting it. In the Gädeke paper these are E39, and the left-IFG result
+    that "did not survive correction".
+  - **We have had this relation before.** The old claim-graphs vocabulary had `qualifies`. The
+    MIRA-native proposal of 2026-10-07 dropped it because it was used once in the Gädeke graph; that
+    proposal judged a large vocabulary impossible for a model to learn or a person to audit. It may
+    have been rare because nothing instructed the extractor to look for it.
+  - **Three ways to represent it:**
+    - **(a) A new relation.** A custom `limits` or `qualifies`, proposed to MIRA as Alternative is.
+      Exact, but it is one more relation models must learn, and MIRA readers will not parse it.
+    - **(b) MIRA only.** The limiting result becomes a finding of its own, which `opposes` the claim
+      it limits when the authors draw that inference, and otherwise addresses the Question as an open
+      limitation. Valid MIRA, but "opposes" overstates a limit.
+    - **(c) An attribute on the edge.** An `opposes` edge carrying `kind: limits`, the same pattern as
+      subtypes on nodes. A MIRA reader sees "counts against"; a reader that parses the attribute sees
+      the limit. Claude's recommendation.
+  - **What any instruction would have to say:** "A result that neither confirms nor contradicts a
+    claim, but narrows where it holds or how far it can be inferred, is a limiting result. Emit it as
+    its own finding; connect it to the claim it limits only where the paper draws that inference."
+- **Draft:** Part 3, item 6 points here. There is no instruction until this is ruled on.
