@@ -97,8 +97,8 @@ finding split, per-study evidence, straw rivals. Keyword-based; confirm by eye.
 **5. The hand-built reference.** `runs/<paper>/mira-hand/<short>_hand.py` (`<short>` is the first
 author's name, `gadeke`; the files it writes are `<short>-hand.*`) is both the
 specification (every node with statement, plain summary, study, panel, anchor; every edge) and
-the builder, which refuses to emit if an anchor is not verbatim in the page text, an edge breaks
-the grammar, or a panel is unaccounted for. It emits the extractor's working-graph shape (what
+the builder, which refuses to emit if an anchor is not verbatim in the page text or an edge
+breaks the grammar, and reports any panel left unaccounted for. It emits the extractor's working-graph shape (what
 eLife's prototype ingests, with `subtypes`, `coverage` and `figures`) and MIRA JSON-LD with the
 four `NodeSchema` subclasses (Hypothesis, Alternative, Check, Cited); each figure image an
 evidence node names as `observationBase` is declared a `prov:Entity`, as the shape requires.
@@ -202,9 +202,7 @@ deliberately left out of its base spec. Alternative has no name upstream; that i
 ## What is left
 
 1. Zach's adjudication of the hand-built graph (open judgement calls are listed in its README).
-2. Hand-off to eLife: share the delivery page (one file carrying the reading surface, the
-   cleaned JSON for Lina's prototype and the JSON-LD for Paul); ask whether their loader can
-   take JSON-LD directly, in which case the JSON can go.
+2. Whether consumers can take the MIRA JSON-LD directly, in which case the working JSON can go.
 3. The alternatives pass: a precision guard (an `opposes` edge requires that the paper itself
    draws the inference, anchored) and sub-steps for the two construction cases (rivals read
    off a design; rivals read off a model comparison).
@@ -218,11 +216,16 @@ deliberately left out of its base spec. Alternative has no name upstream; that i
    into `stageN.rejected.json`), and `scripts/mira_harness.py <paper>` builds a page showing the
    specification, the prompt templates, every call as sent and answered, and what was accepted
    or refused. A dry run (`--dry-run`) renders every prompt without a call; the Gädeke dry run is
-   on disk. Next: the blind run on Gädeke (the model is `anthropic/claude-sonnet-4.5` on OpenRouter
-   by default; pass `--model` to change), then its alignment against the hand graph.
+   on disk. The first run on Gädeke was made on 2026-11-15 (`runs/gadeke-2026-guilt-insula/mira-denovo/`
+   in the corpus). A later check found the stage prompts carried examples from this paper, so it
+   was not fully blind; a revision that removes them is on branch `feat/mira-prompts-v2`. Its
+   alignment against the hand graph so far pairs evidence only; claims, questions, requests and
+   protocols need a hand map. (The model
+   is `anthropic/claude-sonnet-4.5` on OpenRouter by default; pass `--model` to change.)
    `--model claude:claude-sonnet-4-5` runs every call through `claude -p` on the Max subscription
    instead of OpenRouter. Each call starts in an empty temp folder with settings, CLAUDE.md, memory,
-   tools and MCP off and the stage prompt as the whole system prompt, so the run stays blind; a probe
+   tools and MCP off and the stage prompt as the whole system prompt, so the run never sees the hand
+   graph or anything else of the session's; a probe
    confirmed the model sees only the CLI's environment block, the account email and the date. Each
    call's meta records `auth` (`none` means the subscription, not a key) and the API-price equivalent.
    The output cap matches (30000 tokens) but temperature cannot be set there, so the two backends

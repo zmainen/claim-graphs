@@ -8,6 +8,28 @@ with the history of the moved paths intact. That repository keeps the eLife corp
 the collaboration record, and depends on this one. The reasoning, the file-by-file manifest and
 the order of work are in [`docs/design/2026-09-13-the-split.md`](docs/design/2026-09-13-the-split.md).
 
+## Two lines of work
+
+**Claim sets** — the original format, described below: one Markdown file per claim, a JSON
+Schema interchange format, a pipeline of model layers that induces them, and exporters to MIRA,
+OXA and Discourse Graphs.
+
+**The MIRA track** — most current work. It builds graphs directly in
+[MIRA](https://github.com/mira-science/schema), a shared schema for scientific discourse: questions,
+hypotheses, findings, the evidence for each, the checks that protect them, the alternatives a
+paper argues against, and the work it leaves open, every node anchored verbatim in the paper. The
+reference is a graph of Gädeke et al. 2026 (eLife 105391) built with Claude and reviewed by Zach
+Mainen (some judgement calls still open); a staged pipeline is being built
+to produce such graphs without a person writing them.
+
+| For | Read |
+|:--|:--|
+| How the MIRA work is run, what has been tried, what is left | [`docs/mira-track.md`](docs/mira-track.md) |
+| The staged pipeline, stage by stage | [`docs/design/2026-11-01-mira-denovo-stages.md`](docs/design/2026-11-01-mira-denovo-stages.md), prompts in [`extract/prompts/mira/`](extract/prompts/mira/), runner `scripts/mira_denovo.py` |
+| What our MIRA graphs add to MIRA (Hypothesis, Alternative, Check, Cited) | [`docs/schema-mapping/mira-profile.md`](docs/schema-mapping/mira-profile.md) |
+| Why we propose moving the vocabulary to MIRA's (ruling open, #77) | [`docs/design/2026-10-07-mira-native-vocabulary.md`](docs/design/2026-10-07-mira-native-vocabulary.md) |
+| The graphs themselves | [zmainen/elife-claim-trees](https://github.com/zmainen/elife-claim-trees), `runs/gadeke-2026-guilt-insula/mira-*` |
+
 ## What a claim graph is
 
 A claim is a proposition, not a result and not a figure — an entity several documents may
@@ -168,7 +190,8 @@ it is the whole list — anything else is a bug.
 ## Status
 
 The format and the machinery work; the split is not finished. `docs/design/2026-09-13-the-split.md`
-§ 7 is the live checklist. Nothing here has a stable release, the schema URL is not yet served,
-and the JavaScript reader does not exist yet.
+§ 7 is the live checklist. Nothing here has a stable release, and the schema URL and the
+`https://w3id.org/claim-graphs/` namespace are not yet served. The MIRA track's de novo pipeline
+has run once on Gädeke; its prompts are being revised (see [`docs/mira-track.md`](docs/mira-track.md)).
 
 Licence: MIT, as in [`LICENSE`](LICENSE).
