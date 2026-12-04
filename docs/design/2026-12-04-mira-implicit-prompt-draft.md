@@ -371,11 +371,16 @@ proposal Zach accepted by not objecting, not one he gave.
 
 ### 6. Evidence and grain
 
-**6.1 — One node per statistic per study.**
+**6.1 — One node per study's observation; no duplicates.**
 - **Kind:** change of grain.
-- **Instruction:** "Emit one Evidence node per reported result per producing study. A result is a
-  statistic or a stated outcome. When two studies report the same measurement, emit one node for each,
-  each with its own statistic, grounded in its own Study."
+- **Instruction:** "An Evidence node is one study's observation: one reported result (a statistic or a
+  stated outcome) from one study, grounded in that Study. Never put two studies' results in one node;
+  when one sentence reports both, emit one node per study, each anchored to its own part of the
+  sentence. Never emit the same result twice: a result shown in several panels or tables is one node
+  that lists them all. One Evidence node may support or oppose several claims; reuse it through edges,
+  never by copying it. Findings are general claims, not one per study; a finding names a study only
+  when the studies' results differ."
+- **Decision:** D2.
 - **Replaces:** community rule 4, "one specific observation per node". This sets what one observation
   is.
 - **Source:**
@@ -634,7 +639,8 @@ or its statistic.
 - The comment was never updated. A reader of the builder would recover the superseded rule. Change 1.2
   follows the correction, not the comment.
 
-**2. Evidence is split by study for some results and pooled for others.**
+**2. Evidence is split by study for some results and pooled for others.** *Resolved by D2: one
+node per study's observation, never pooled; the pooled nodes are errors.*
 - **Split:** E21/E22, E23/E24, E12/E13, E14/E15.
 - **Pooled:** E7 (ev × condition), E20 (own vs partner RPE weights), E25/E26 (the own-outcome split),
   E27 (the null after good outcomes), K3 (gain/loss ρ) and K4 (risk-measure convergence). Each reports

@@ -44,3 +44,23 @@ that has been raised but not answered.
   - The same form will later hold a reviewer's alternative, with a different source.
 - **Draft:** 4.1 now admits reasoned alternatives under these conditions. Part 3, item 7 is marked
   resolved provisionally.
+
+## D2 — One node per study's observation; findings are general (2026-12-04)
+
+- **Question:** Some evidence is split by study (E23/E24) and some is pooled under Study 1 although
+  half of it is Study 2's (E25, E26, E7, E20, E27, K3, K4). Should findings be one per study? Can one
+  Evidence node have edges to several claims?
+- **Ruling:** No duplicate nodes. An Evidence node is one study's observation. It is never pooled
+  across studies, and one statistic is one node however many panels or tables show it. Findings are
+  general claims, not one per study. One Evidence node may carry edges to several claims.
+- **Status:** settled.
+- **Reasoning:**
+  - E23 and E24 are not duplicates: they are two measurements with two statistics.
+  - E25 is the error: one node reporting both studies and grounded only in Study 1. It becomes two
+    nodes quoting the two halves of the same sentence.
+  - The Opus run's figure/supplementary-table duplicates merge into one node listing both panels.
+  - A finding such as F1 generalises across studies, with both studies' evidence beneath it. It names
+    a study only where the studies disagree, for example a risk-aversion difference in Study 1 but
+    not in Study 2.
+  - Reuse is carried by edges, not by copies. E25 supports F1 and opposes A1; K7 supports F8 and F13.
+- **Draft:** 6.1 rewritten. Part 3, item 2 is marked resolved.
