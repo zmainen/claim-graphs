@@ -64,3 +64,19 @@ that has been raised but not answered.
     not in Study 2.
   - Reuse is carried by edges, not by copies. E25 supports F1 and opposes A1; K7 supports F8 and F13.
 - **Draft:** 6.1 rewritten. Part 3, item 2 is marked resolved.
+
+## D3 — A Protocol's text is the procedure, with a summary beside it (2026-12-04)
+
+- **Question:** The community prompt's rule 3 requires a Protocol's `text` to be "the PROCEDURE AS
+  THE PAPER SPECIFIES IT", never the method's name alone. The hand graph's Protocol texts are names
+  (P6: "Five computational models of momentary happiness"), with the procedure in the description.
+  Which should the instruction follow?
+- **Ruling:** The procedure as the paper specifies it, plus a summary.
+- **Status:** settled.
+- **Reasoning:**
+  - A method's name ("computational models", "GLM") means something different in every paper. The
+    procedure is what identifies it across papers, which matters for linking graphs.
+  - The reader is served by the summary and by a short label in the viewer, not by making the name
+    the node's content.
+  - This keeps the community rule rather than reversing it.
+- **Draft:** new change 9.3. Part 3, item 10 is marked resolved.

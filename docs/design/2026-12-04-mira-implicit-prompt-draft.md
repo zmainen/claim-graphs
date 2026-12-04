@@ -479,6 +479,18 @@ proposal Zach accepted by not objecting, not one he gave.
   - C 2026-10-07T19:53: scope items "are design facts … and belong on a Study".
 - **Shows in the hand graph as:** S2's description.
 
+**9.3 — A Protocol's text is the procedure; its description summarises it.**
+- **Kind:** kept from the community prompt, with a summary added.
+- **Instruction:** "A Protocol's `text` is the procedure as the paper specifies it: the operations,
+  inputs, parameters and comparisons, never the method's name alone. Its `description` is a plain
+  summary of what the procedure is for, in one or two sentences."
+- **Replaces:** nothing. Community rule 3 is kept, and the hand graph's practice of naming protocols
+  is not followed.
+- **Source:** D3, which rules on Part 3, item 10.
+- **Shows in the hand graph as:** P6, whose current description holds the procedure that would
+  become its text.
+- **Decision:** D3.
+
 ### 10. Summaries and wording
 
 **10.1 — `description` is a plain summary.**
@@ -711,7 +723,8 @@ aversion as one of three "real competing explanations". On 16 October it became 
   everywhere will, if it works, produce some under Q2 that the hand graph lacks.
 - So for now the hand graph is not a fair reference on this point.
 
-**10. Protocol text contradicts community rule 3.**
+**10. Protocol text contradicts community rule 3.** *Resolved by D3: the procedure in `text`,
+a summary in `description`.*
 - Community rule 3 requires a Protocol's `text` to be "the PROCEDURE AS THE PAPER SPECIFIES IT … never
   the method's name alone".
 - The hand graph's Protocol texts are names ("Five computational models of momentary happiness"), with
