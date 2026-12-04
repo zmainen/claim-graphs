@@ -6,12 +6,14 @@
 #
 #   make check                                    # 110 tests, 4 skipped
 #   make check CORPUS=path/to/corpus/claims   # 114 tests
+#   make check CORPUS=path/to/corpus/claims GRAPH=path/to/corpus   # also checks delivered MIRA graphs
 
 PYTHON ?= python3
 CORPUS ?=
 ifneq ($(CORPUS),)
 export CLAIM_GRAPHS_CORPUS_DIR = $(CORPUS)
 endif
+GRAPH ?=
 
 # The graph to work on, when it is not this checkout: CLAIM_GRAPHS=/path/to/graph make -C <here> ...
 # Lets the runners reach a graph in another repository without exporting CLAIM_GRAPHS_ROOT by hand.
@@ -70,6 +72,9 @@ check:  ## Gates that are clean on main. A failure here is this change's fault.
 	$(PYTHON) scripts/test_agent_mode.py
 	# A bare graph — one index, no corpus.yaml — reports empty rather than crashing (#70).
 	$(PYTHON) scripts/test_empty_graph.py
+	# The MIRA profile: Turtle, de novo subtypes and verifier grammar agree; with GRAPH, every
+	# delivered *.mira.jsonld declares exactly what the profile defines (#83).
+	$(if $(GRAPH),MIRA_PROFILE_GRAPH=$(GRAPH)) $(PYTHON) scripts/test_mira_profile.py
 
 test:  ## The whole suite under pytest
 	cd extract && $(PYTHON) -m pytest tests/ -q

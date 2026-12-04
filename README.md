@@ -112,6 +112,10 @@ first already-visited node; a naive tree walk over these edges does not return.
 
 ## Standards
 
+Our MIRA graphs add four subclasses to MIRA — Hypothesis, Alternative, Check, Cited — stated in
+[`docs/schema-mapping/mira-profile.md`](docs/schema-mapping/mira-profile.md) and
+[`schema/mira-profile.ttl`](schema/mira-profile.ttl).
+
 `standards.yaml` is the one mapping table and the exporters read it: MIRA predicates with their
 domain and range, CiTO IRIs, Discourse Graphs predicates, and the note saying why where a standard
 has no term. `docs/schema-mapping/mappings.md` is generated from it, and `make check` fails when the
