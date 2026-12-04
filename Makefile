@@ -74,7 +74,7 @@ check:  ## Gates that are clean on main. A failure here is this change's fault.
 	$(PYTHON) scripts/test_empty_graph.py
 	# The MIRA profile: Turtle, de novo subtypes and verifier grammar agree; with GRAPH, every
 	# delivered *.mira.jsonld declares exactly what the profile defines (#83).
-	$(if $(GRAPH),CLAIM_GRAPHS_ROOT=$(GRAPH)) $(PYTHON) scripts/test_mira_profile.py
+	$(if $(GRAPH),MIRA_PROFILE_GRAPH=$(GRAPH)) $(PYTHON) scripts/test_mira_profile.py
 
 test:  ## The whole suite under pytest
 	cd extract && $(PYTHON) -m pytest tests/ -q
