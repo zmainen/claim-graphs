@@ -231,8 +231,12 @@ proposal Zach accepted by not objecting, not one he gave.
 - **Kind:** addition.
 - **Instruction:** "Emit as a Claim with `subtype: Alternative` every rival explanation that the paper
   itself raises and argues against, builds an analysis to exclude, or concedes it cannot exclude. You
-  must be able to point to the text where the paper does this. Do not supply alternatives the paper
-  should have considered but does not mention."
+  must be able to point to the text where the paper does this. You may also propose a rival the paper
+  does not state, if it is implicit in the design or results and you can say why it is live: mark it
+  `origin: reasoned` (paper-stated rivals are `origin: paper`), anchor the design feature or result
+  that leaves room for it, and for each `opposes` or `supports` edge state why that evidence bears on
+  it, since no sentence of the authors' does."
+- **Decision:** D1 (provisional): reasoned alternatives admitted, marked by origin.
 - **Replaces:** nothing. The community prompt has no alternatives.
 - **Source:** Z meeting:
   - "there's almost three levels … the alternatives that should have been considered, but never were.
@@ -674,7 +678,8 @@ or its statistic.
 - No instruction settles it. MIRA has no "qualifies"; the choice between `supports` and `opposes` is
   open.
 
-**7. Three alternatives sit uneasily with Zach's "explicit only" criterion.**
+**7. Three alternatives sit uneasily with Zach's "explicit only" criterion.** *Resolved
+provisionally by D1: such alternatives are admitted as `origin: reasoned`.*
 - **A2 (a_general):** "responsibility amplifies all partner outcomes". Its anchor is the null result
   sentence itself, which names no rival. C 2026-10-07T19:53 classified the same result as "specificity
   → supports the hypothesis", not as eliminating a rival. Under Zach's test ("point to text where the

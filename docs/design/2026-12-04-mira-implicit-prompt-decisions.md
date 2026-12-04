@@ -26,3 +26,21 @@ that has been raised but not answered.
   own record in the same form, so that a later reader can see why each instruction says what it
   says.
 - **Draft:** no change.
+
+## D1 — Alternatives the paper does not state (2026-12-04)
+
+- **Question:** Change 4.1 admits only rivals the paper itself argues about. The hand graph's A2
+  ("responsibility amplifies every reaction") and A6 (the algorithmic partner) do not meet that test.
+  Should the instruction exclude such alternatives, or admit them?
+- **Ruling:** It is fair for the extractor to propose an alternative the paper does not state, if it
+  is implicit in the design or well reasoned. Reviewers raise alternatives that are not in the paper.
+- **Status:** provisional.
+- **Reasoning:**
+  - A rival the paper argues against carries the authors' own inference sentence. A reasoned rival
+    has no such sentence, so it must carry its reason instead.
+  - The two kinds therefore stay distinguishable by an `origin` field: `paper` or `reasoned`.
+  - A reasoned alternative anchors the design feature or result that leaves room for it, and states
+    why each piece of evidence bears on it.
+  - The same form will later hold a reviewer's alternative, with a different source.
+- **Draft:** 4.1 now admits reasoned alternatives under these conditions. Part 3, item 7 is marked
+  resolved provisionally.
