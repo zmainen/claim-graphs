@@ -110,3 +110,20 @@ that has been raised but not answered.
     claim, but narrows where it holds or how far it can be inferred, is a limiting result. Emit it as
     its own finding; connect it to the claim it limits only where the paper draws that inference."
 - **Draft:** Part 3, item 6 points here. There is no instruction until this is ruled on.
+
+## D5 — Summaries carry their status and read alone (2026-12-04)
+
+- **Question:** Hypothesis summaries use "should" (H1: "…should hurt more…"), alternative summaries
+  use "Perhaps" (A1–A6), and second-study evidence summaries read "The same held in the scanner
+  study". None of these has a recorded instruction. Which become rules?
+- **Ruling:** Keep the register: hypotheses read as predictions and alternatives as possibilities.
+  Never use "the same". Every claim of any type must be readable without relying on implicit context.
+- **Status:** settled.
+- **Reasoning:**
+  - A summary may be read alone, without its type label, so it has to carry the node's status itself.
+    Without "should", H1's summary states a result; without "perhaps", A1's states a rival as fact.
+  - The instruction names the job, not the word, so the alternatives do not all begin "Perhaps".
+  - Referring to another node ("the same", "this effect", "also") leaves a reader who lands on the
+    node with nothing. E24's summary becomes "In the scanner study, a bad outcome for the partner also
+    lowered happiness more after the participant's own choice."
+- **Draft:** new changes 10.4 and 10.5. Part 3, item 12 is marked resolved.

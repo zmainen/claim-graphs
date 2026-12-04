@@ -531,6 +531,28 @@ proposal Zach accepted by not objecting, not one he gave.
   - hand.py:366–367.
 - **Shows in the hand graph as:** F1 (`notes`: the authors' name for the effect) and A3.
 
+**10.4 — A summary carries its node's status.**
+- **Kind:** addition.
+- **Instruction:** "Write a Hypothesis's summary as a prediction ('should', 'would', 'was expected
+  to') and an Alternative's as a possibility ('might', 'perhaps', 'could'), so that it cannot be
+  mistaken for a result when read without its type. Vary the wording; the job is the status, not a
+  fixed word."
+- **Replaces:** nothing.
+- **Source:** D5. The hand graph's practice, H1 and A1–A6.
+- **Shows in the hand graph as:** H1, A1.
+- **Decision:** D5.
+
+**10.5 — Every node reads alone.**
+- **Kind:** addition.
+- **Instruction:** "Every node's text and summary must be readable on its own: name the study, the
+  measure and the comparison it concerns. Never refer to another node implicitly: no 'the same', 'this
+  effect', 'the cluster', or 'also' that leans on a neighbour."
+- **Replaces:** strengthens community rule 2's "self-contained".
+- **Source:** D5.
+- **Shows in the hand graph as:** E24, whose summary "The same interaction held in the scanner study"
+  breaks it.
+- **Decision:** D5.
+
 ### 11. Anchors and coverage
 
 **11.1 — A second anchor where the abstract states the finding.**
@@ -768,7 +790,8 @@ with choice and condition" against `gadeke-v2.txt`: 0 hits each. Three consequen
   F10. C 2026-10-26T11:09 explains the asymmetry: the overlap with H1 was "accepted". But a model
   following 3.4 strictly would split F1 too.
 
-**12. Some summary conventions have no recorded instruction.**
+**12. Some summary conventions have no recorded instruction.** *Resolved by D5: the register is
+kept (10.4); "the same" and every other implicit reference are banned (10.5).*
 - **Hypothesis summaries use "should"**: H1 "…should hurt more…".
 - **Alternative summaries open with "Perhaps"**: A1–A6.
 - **Second-study evidence summaries read "The same held in the scanner study"**: K2, E9, E13, E15,
