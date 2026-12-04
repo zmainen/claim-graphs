@@ -14,7 +14,7 @@
 <https://w3id.org/claim-graphs/schema#>
     a owl:Ontology ;
     rdfs:label "claim-graphs MIRA profile" ;
-    rdfs:comment "Four node subclasses that MIRA does not name (Hypothesis and Alternative under Claim; Check and Cited under Evidence), plus the per-graph mirror types and relation definitions that MIRA's Discourse Graphs base requires a graph to declare." ;
+    rdfs:comment "Four node subclasses that MIRA does not name (Hypothesis and Alternative under Claim; Check and Cited under Evidence), plus the mirror types and relation definitions our graphs re-declare in MIRA's sampleData pattern." ;
     owl:versionInfo "1.0.0" ;
     dcterms:creator "claim-graphs" ;
     owl:imports <http://purl.org/mira-science/mira#> .
@@ -45,9 +45,10 @@
     rdfs:label "Cited" ;
     rdfs:comment "A finding this paper takes from another publication, as this paper states it; its sourceDocument is the cited work, not this paper." .
 
-# ── Mirror types: one per MIRA node type ─────────────────────────────────────────────────
-# dgb:RelationDef takes rdfs:domain/rdfs:range values that are dgb:NodeSchema nodes, so a graph
-# declares its own NodeSchema for each MIRA type and points relation definitions at those.
+# ── Mirror types: MIRA's seven node types and its Argument mixin ────────────────────────
+# Redundant with MIRA, whose node types are already dgb:Node subclasses: our graphs follow the
+# pattern of MIRA's sampleData.json, declaring their own NodeSchema and pointing relation
+# definitions at those. Recorded here so the namespace is complete.
 
 <https://w3id.org/claim-graphs/schema#type/Question>       a owl:Class, dgb:NodeSchema ; rdfs:subClassOf mira:Question ;       rdfs:label "Question" .
 <https://w3id.org/claim-graphs/schema#type/Claim>          a owl:Class, dgb:NodeSchema ; rdfs:subClassOf mira:Claim ;          rdfs:label "Claim" .
@@ -58,10 +59,10 @@
 <https://w3id.org/claim-graphs/schema#type/Request>        a owl:Class, dgb:NodeSchema ; rdfs:subClassOf mira:Request ;        rdfs:label "Request" .
 <https://w3id.org/claim-graphs/schema#type/Argument>       a owl:Class, dgb:NodeSchema ; rdfs:subClassOf mira:Argument ;       rdfs:label "Argument" .
 
-# ── Relation definitions: MIRA's own relations, declared the Discourse Graphs way ───────
-# Each relation has an abstract definition (a subclass of the MIRA relation, restricted to its
-# predicate) and a concrete definition carrying domain and range. No new relations: every one
-# is MIRA's.
+# ── Relation definitions: MIRA's own relations, re-declared per graph ───────────────────
+# Each has an abstract definition (a subclass of the MIRA relation, restricted to its predicate)
+# and a concrete one carrying domain and range. MIRA declares these relations itself; no new
+# relations here.
 
 <https://w3id.org/claim-graphs/schema#rel/addresses> a owl:Class, dgb:AbstractRelationDef ; rdfs:label "addresses" ;
     rdfs:subClassOf mira:addresses, [ a owl:Restriction ; owl:onProperty rdf:predicate ; owl:hasValue <https://w3id.org/claim-graphs/schema#rel/addresses> ] .
