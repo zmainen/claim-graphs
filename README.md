@@ -18,16 +18,17 @@ OXA and Discourse Graphs.
 [MIRA](https://github.com/mira-science/schema), the schema eLife Pathways reads: questions,
 hypotheses, findings, the evidence for each, the checks that protect them, the alternatives a
 paper argues against, and the work it leaves open, every node anchored verbatim in the paper. The
-reference is a graph of Gädeke et al. 2026 (eLife 105391) built by hand and delivered to eLife; a
-staged pipeline is being built to produce such graphs without a person writing them.
+reference is a graph of Gädeke et al. 2026 (eLife 105391) built with Claude, reviewed by Zach
+Mainen (some judgement calls still open) and shared with eLife; a staged pipeline is being built
+to produce such graphs without a person writing them.
 
 | For | Read |
 |:--|:--|
 | How the MIRA work is run, what has been tried, what is left | [`docs/mira-track.md`](docs/mira-track.md) |
 | The staged pipeline, stage by stage | [`docs/design/2026-11-01-mira-denovo-stages.md`](docs/design/2026-11-01-mira-denovo-stages.md), prompts in [`extract/prompts/mira/`](extract/prompts/mira/), runner `scripts/mira_denovo.py` |
 | What our MIRA graphs add to MIRA (Hypothesis, Alternative, Check, Cited) | [`docs/schema-mapping/mira-profile.md`](docs/schema-mapping/mira-profile.md) |
-| Why the vocabulary moved to MIRA's | [`docs/design/2026-10-07-mira-native-vocabulary.md`](docs/design/2026-10-07-mira-native-vocabulary.md) |
-| The graphs themselves | [zmainen/elife-claim-trees](https://github.com/zmainen/elife-claim-trees), `runs/<paper>/mira-*` |
+| Why we propose moving the vocabulary to MIRA's (ruling open, #77) | [`docs/design/2026-10-07-mira-native-vocabulary.md`](docs/design/2026-10-07-mira-native-vocabulary.md) |
+| The graphs themselves | [zmainen/elife-claim-trees](https://github.com/zmainen/elife-claim-trees), `runs/gadeke-2026-guilt-insula/mira-*` |
 
 ## What a claim graph is
 
