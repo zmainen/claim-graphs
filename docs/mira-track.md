@@ -222,11 +222,13 @@ deliberately left out of its base spec. Alternative has no name upstream; that i
    on disk. The first run on Gädeke was made on 2026-11-15 (`runs/gadeke-2026-guilt-insula/mira-denovo/`
    in the corpus). A later check found the stage prompts carried examples from this paper, so it
    was not fully blind; a revision that removes them is on branch `feat/mira-prompts-v2`. Its
-   alignment against the hand graph so far pairs evidence only; claims need a hand map. (The model
+   alignment against the hand graph so far pairs evidence only; claims, questions, requests and
+   protocols need a hand map. (The model
    is `anthropic/claude-sonnet-4.5` on OpenRouter by default; pass `--model` to change.)
    `--model claude:claude-sonnet-4-5` runs every call through `claude -p` on the Max subscription
    instead of OpenRouter. Each call starts in an empty temp folder with settings, CLAUDE.md, memory,
-   tools and MCP off and the stage prompt as the whole system prompt, so the run stays blind; a probe
+   tools and MCP off and the stage prompt as the whole system prompt, so the run never sees the hand
+   graph or anything else of the session's; a probe
    confirmed the model sees only the CLI's environment block, the account email and the date. Each
    call's meta records `auth` (`none` means the subscription, not a key) and the API-price equivalent.
    The output cap matches (30000 tokens) but temperature cannot be set there, so the two backends
