@@ -38,8 +38,10 @@ Gädeke: three Nemotron runs and two Sonnet runs are in `mira-baseline/` in the 
 *output*: a run of the community prompt with a free Nemotron model on the v1 PDF, which eLife then
 hand-edited. It has 34 nodes, 6 claims and no `opposes` edges. The hand graph kept the wording of
 the six findings it shares with the prototype. Some of that wording therefore came from the
-community prompt and its model, and some from eLife's edits. Comparing the prototype with our three
-Nemotron baseline runs separates the two. Only the edits are out of a prompt's reach. One thing to
+community prompt and its model, and some from eLife's edits. Separating the two by rerunning the community prompt on Nemotron has not been possible: all three
+Nemotron baseline runs in `mira-baseline/` timed out and returned nothing. None of the six sentences
+occurs in the paper text, so their exact words are out of a prompt's reach in any case; their
+specificity is not. One thing to
 check: whether the upstream prompt changed between the July run and the August commit we vendored.
 
 **The record of the hand build.** The CHANGELOG in `mira-hand/` lists the turns the build took:
@@ -199,8 +201,9 @@ It replaces the current harness page, which shows one run and cannot be answered
 ## Order of work
 
 1. **Mine.** Read the hand-build transcripts against the community prompt, and draft the implicit
-   prompt as changes to it, each change with its source. Separately, compare the prototype with
-   the Nemotron baseline runs, to mark which inherited wording is eLife's editing.
+   prompt as changes to it, each change with its source. The first draft is
+   `2026-12-04-mira-implicit-prompt-draft.md`: 36 changes with sources, the split between the two
+   readers, and the gaps and conflicts the record leaves.
 2. **Fix the runner's code.** This needs no model calls:
    - the panel parser;
    - coverage of result sentences that cite no panel;
