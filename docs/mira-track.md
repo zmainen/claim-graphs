@@ -202,10 +202,7 @@ deliberately left out of its base spec. Alternative has no name upstream; that i
 ## What is left
 
 1. Zach's adjudication of the hand-built graph (open judgement calls are listed in its README).
-2. Hand-off to eLife: the delivery page (one file carrying the reading surface, the cleaned JSON
-   for Lina's prototype and the JSON-LD for Paul) was shared with eLife on 2026-11-15. Open:
-   whether their loader can take JSON-LD directly, in which case the JSON can go. eLife Pathways
-   still shows our earlier corpus export (24 claims, 10 questions) on the paper's claims-tree page.
+2. Whether consumers can take the MIRA JSON-LD directly, in which case the working JSON can go.
 3. The alternatives pass: a precision guard (an `opposes` edge requires that the paper itself
    draws the inference, anchored) and sub-steps for the two construction cases (rivals read
    off a design; rivals read off a model comparison).

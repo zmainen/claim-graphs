@@ -15,11 +15,11 @@ Schema interchange format, a pipeline of model layers that induces them, and exp
 OXA and Discourse Graphs.
 
 **The MIRA track** — most current work. It builds graphs directly in
-[MIRA](https://github.com/mira-science/schema), the schema eLife Pathways reads: questions,
+[MIRA](https://github.com/mira-science/schema), a shared schema for scientific discourse: questions,
 hypotheses, findings, the evidence for each, the checks that protect them, the alternatives a
 paper argues against, and the work it leaves open, every node anchored verbatim in the paper. The
-reference is a graph of Gädeke et al. 2026 (eLife 105391) built with Claude, reviewed by Zach
-Mainen (some judgement calls still open) and shared with eLife; a staged pipeline is being built
+reference is a graph of Gädeke et al. 2026 (eLife 105391) built with Claude and reviewed by Zach
+Mainen (some judgement calls still open); a staged pipeline is being built
 to produce such graphs without a person writing them.
 
 | For | Read |
