@@ -1,0 +1,106 @@
+# The claim-graphs MIRA profile: the terms our MIRA graphs add to MIRA.
+# Prose specification: docs/schema-mapping/mira-profile.md. Checked by scripts/test_mira_profile.py.
+#
+# IRIs are written in full: our local names contain "/" (cg:type/Hypothesis expands to
+# <https://w3id.org/claim-graphs/schema#type/Hypothesis>). The namespace does not resolve yet.
+
+@prefix rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl:  <http://www.w3.org/2002/07/owl#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix mira: <http://purl.org/mira-science/mira#> .
+@prefix dgb:  <https://discoursegraphs.com/schema/dg_base#> .
+
+<https://w3id.org/claim-graphs/schema#>
+    a owl:Ontology ;
+    rdfs:label "claim-graphs MIRA profile" ;
+    rdfs:comment "Four node subclasses that MIRA does not name (Hypothesis and Alternative under Claim; Check and Cited under Evidence), plus the per-graph mirror types and relation definitions that MIRA's Discourse Graphs base requires a graph to declare." ;
+    owl:versionInfo "1.0.0" ;
+    dcterms:creator "claim-graphs" ;
+    owl:imports <http://purl.org/mira-science/mira#> .
+
+# ── The four subclasses: the profile proper ─────────────────────────────────────────────
+
+<https://w3id.org/claim-graphs/schema#type/Hypothesis>
+    a owl:Class, dgb:NodeSchema ;
+    rdfs:subClassOf <https://w3id.org/claim-graphs/schema#type/Claim>, mira:Claim ;
+    rdfs:label "Hypothesis" ;
+    rdfs:comment "A claim the paper commits to and sets out to test — an untested claim, in the Discourse Graphs sense." .
+
+<https://w3id.org/claim-graphs/schema#type/Alternative>
+    a owl:Class, dgb:NodeSchema ;
+    rdfs:subClassOf <https://w3id.org/claim-graphs/schema#type/Claim>, mira:Claim ;
+    rdfs:label "Alternative" ;
+    rdfs:comment "A claim the paper raises in order to test or argue against, or leaves open: a rival explanation of a finding." .
+
+<https://w3id.org/claim-graphs/schema#type/Check>
+    a owl:Class, dgb:NodeSchema ;
+    rdfs:subClassOf <https://w3id.org/claim-graphs/schema#type/Evidence>, mira:Evidence ;
+    rdfs:label "Check" ;
+    rdfs:comment "An observation whose job is to defend a finding or a method — a manipulation check, positive control, replication of a known effect, or assumption test — rather than to argue for or against a hypothesis." .
+
+<https://w3id.org/claim-graphs/schema#type/Cited>
+    a owl:Class, dgb:NodeSchema ;
+    rdfs:subClassOf <https://w3id.org/claim-graphs/schema#type/Evidence>, mira:Evidence ;
+    rdfs:label "Cited" ;
+    rdfs:comment "A finding this paper takes from another publication, as this paper states it; its sourceDocument is the cited work, not this paper." .
+
+# ── Mirror types: one per MIRA node type ─────────────────────────────────────────────────
+# dgb:RelationDef takes rdfs:domain/rdfs:range values that are dgb:NodeSchema nodes, so a graph
+# declares its own NodeSchema for each MIRA type and points relation definitions at those.
+
+<https://w3id.org/claim-graphs/schema#type/Question>       a owl:Class, dgb:NodeSchema ; rdfs:subClassOf mira:Question ;       rdfs:label "Question" .
+<https://w3id.org/claim-graphs/schema#type/Claim>          a owl:Class, dgb:NodeSchema ; rdfs:subClassOf mira:Claim ;          rdfs:label "Claim" .
+<https://w3id.org/claim-graphs/schema#type/Evidence>       a owl:Class, dgb:NodeSchema ; rdfs:subClassOf mira:Evidence ;       rdfs:label "Evidence" .
+<https://w3id.org/claim-graphs/schema#type/Study>          a owl:Class, dgb:NodeSchema ; rdfs:subClassOf mira:Study ;          rdfs:label "Study" .
+<https://w3id.org/claim-graphs/schema#type/Protocol>       a owl:Class, dgb:NodeSchema ; rdfs:subClassOf mira:Protocol ;       rdfs:label "Protocol" .
+<https://w3id.org/claim-graphs/schema#type/SourceDocument> a owl:Class, dgb:NodeSchema ; rdfs:subClassOf mira:SourceDocument ; rdfs:label "SourceDocument" .
+<https://w3id.org/claim-graphs/schema#type/Request>        a owl:Class, dgb:NodeSchema ; rdfs:subClassOf mira:Request ;        rdfs:label "Request" .
+<https://w3id.org/claim-graphs/schema#type/Argument>       a owl:Class, dgb:NodeSchema ; rdfs:subClassOf mira:Argument ;       rdfs:label "Argument" .
+
+# ── Relation definitions: MIRA's own relations, declared the Discourse Graphs way ───────
+# Each relation has an abstract definition (a subclass of the MIRA relation, restricted to its
+# predicate) and a concrete definition carrying domain and range. No new relations: every one
+# is MIRA's.
+
+<https://w3id.org/claim-graphs/schema#rel/addresses> a owl:Class, dgb:AbstractRelationDef ; rdfs:label "addresses" ;
+    rdfs:subClassOf mira:addresses, [ a owl:Restriction ; owl:onProperty rdf:predicate ; owl:hasValue <https://w3id.org/claim-graphs/schema#rel/addresses> ] .
+<https://w3id.org/claim-graphs/schema#rel/addresses/def> a owl:Class, dgb:RelationDef ; rdfs:label "addresses" ;
+    rdfs:subClassOf <https://w3id.org/claim-graphs/schema#rel/addresses>, dgb:RelationInstance ;
+    rdfs:domain <https://w3id.org/claim-graphs/schema#type/Claim> ; rdfs:range <https://w3id.org/claim-graphs/schema#type/Question> .
+
+<https://w3id.org/claim-graphs/schema#rel/supports> a owl:Class, dgb:AbstractRelationDef ; rdfs:label "supports" ;
+    rdfs:subClassOf mira:supports, [ a owl:Restriction ; owl:onProperty rdf:predicate ; owl:hasValue <https://w3id.org/claim-graphs/schema#rel/supports> ] .
+<https://w3id.org/claim-graphs/schema#rel/supports/def> a owl:Class, dgb:RelationDef ; rdfs:label "supports" ;
+    rdfs:subClassOf <https://w3id.org/claim-graphs/schema#rel/supports>, dgb:RelationInstance ;
+    rdfs:domain <https://w3id.org/claim-graphs/schema#type/Argument> ; rdfs:range <https://w3id.org/claim-graphs/schema#type/Claim> .
+
+<https://w3id.org/claim-graphs/schema#rel/opposes> a owl:Class, dgb:AbstractRelationDef ; rdfs:label "opposes" ;
+    rdfs:subClassOf mira:opposes, [ a owl:Restriction ; owl:onProperty rdf:predicate ; owl:hasValue <https://w3id.org/claim-graphs/schema#rel/opposes> ] .
+<https://w3id.org/claim-graphs/schema#rel/opposes/def> a owl:Class, dgb:RelationDef ; rdfs:label "opposes" ;
+    rdfs:subClassOf <https://w3id.org/claim-graphs/schema#rel/opposes>, dgb:RelationInstance ;
+    rdfs:domain <https://w3id.org/claim-graphs/schema#type/Argument> ; rdfs:range <https://w3id.org/claim-graphs/schema#type/Claim> .
+
+<https://w3id.org/claim-graphs/schema#rel/grounds> a owl:Class, dgb:AbstractRelationDef ; rdfs:label "grounds" ;
+    rdfs:subClassOf mira:grounds, [ a owl:Restriction ; owl:onProperty rdf:predicate ; owl:hasValue <https://w3id.org/claim-graphs/schema#rel/grounds> ] .
+<https://w3id.org/claim-graphs/schema#rel/grounds/def> a owl:Class, dgb:RelationDef ; rdfs:label "grounds" ;
+    rdfs:subClassOf <https://w3id.org/claim-graphs/schema#rel/grounds>, dgb:RelationInstance ;
+    rdfs:domain <https://w3id.org/claim-graphs/schema#type/Study> ; rdfs:range <https://w3id.org/claim-graphs/schema#type/Evidence> .
+
+<https://w3id.org/claim-graphs/schema#rel/follows> a owl:Class, dgb:AbstractRelationDef ; rdfs:label "follows" ;
+    rdfs:subClassOf mira:follows, [ a owl:Restriction ; owl:onProperty rdf:predicate ; owl:hasValue <https://w3id.org/claim-graphs/schema#rel/follows> ] .
+<https://w3id.org/claim-graphs/schema#rel/follows/def> a owl:Class, dgb:RelationDef ; rdfs:label "follows" ;
+    rdfs:subClassOf <https://w3id.org/claim-graphs/schema#rel/follows>, dgb:RelationInstance ;
+    rdfs:domain <https://w3id.org/claim-graphs/schema#type/Study> ; rdfs:range <https://w3id.org/claim-graphs/schema#type/Protocol> .
+
+<https://w3id.org/claim-graphs/schema#rel/describesActivity> a owl:Class, dgb:AbstractRelationDef ; rdfs:label "describesActivity" ;
+    rdfs:subClassOf mira:describesActivity, [ a owl:Restriction ; owl:onProperty rdf:predicate ; owl:hasValue <https://w3id.org/claim-graphs/schema#rel/describesActivity> ] .
+<https://w3id.org/claim-graphs/schema#rel/describesActivity/def> a owl:Class, dgb:RelationDef ; rdfs:label "describesActivity" ;
+    rdfs:subClassOf <https://w3id.org/claim-graphs/schema#rel/describesActivity>, dgb:RelationInstance ;
+    rdfs:domain <https://w3id.org/claim-graphs/schema#type/SourceDocument> ; rdfs:range <https://w3id.org/claim-graphs/schema#type/Study> .
+
+<https://w3id.org/claim-graphs/schema#rel/request_target> a owl:Class, dgb:AbstractRelationDef ; rdfs:label "request_target" ;
+    rdfs:subClassOf mira:request_target, [ a owl:Restriction ; owl:onProperty rdf:predicate ; owl:hasValue <https://w3id.org/claim-graphs/schema#rel/request_target> ] .
+<https://w3id.org/claim-graphs/schema#rel/request_target/def> a owl:Class, dgb:RelationDef ; rdfs:label "request_target" ;
+    rdfs:subClassOf <https://w3id.org/claim-graphs/schema#rel/request_target>, dgb:RelationInstance ;
+    rdfs:domain <https://w3id.org/claim-graphs/schema#type/Request> ; rdfs:range <https://w3id.org/claim-graphs/schema#type/Claim> .

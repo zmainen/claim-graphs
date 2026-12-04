@@ -70,6 +70,9 @@ check:  ## Gates that are clean on main. A failure here is this change's fault.
 	$(PYTHON) scripts/test_agent_mode.py
 	# A bare graph — one index, no corpus.yaml — reports empty rather than crashing (#70).
 	$(PYTHON) scripts/test_empty_graph.py
+	# The MIRA profile: Turtle, de novo subtypes and verifier grammar agree; with CORPUS, delivered
+	# graphs use only terms the profile defines (#83).
+	$(PYTHON) scripts/test_mira_profile.py
 
 test:  ## The whole suite under pytest
 	cd extract && $(PYTHON) -m pytest tests/ -q

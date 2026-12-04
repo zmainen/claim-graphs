@@ -8,6 +8,7 @@ what it cannot do.
 | Document | Target | What it covers |
 |---|---|---|
 | [`mira-guide.md`](mira-guide.md) | **MIRA** — the discourse-graph schema eLife's platform reads | what the schema actually is, how its data is shaped, how we convert, how to validate, and what is still wrong |
+| [`mira-profile.md`](mira-profile.md) | **MIRA** — our extension | the four subclasses (Hypothesis, Alternative, Check, Cited), the scaffolding and conventions our delivered MIRA graphs use; machine form in `schema/mira-profile.ttl` |
 | [`oxa-claim-schema.md`](oxa-claim-schema.md) | **OXA** — Curvenote/Stencila/eLife document format | the proposed `Claim` block node: role, panel anchor, typed edges |
 | [`cito-mapping.md`](cito-mapping.md) | **CiTO** — Citation Typing Ontology | which of our edge types map to existing CiTO properties, and which need extensions |
 | [`claim-relations.ttl`](claim-relations.ttl) | — | the OWL vocabulary for those extensions, defined as CiTO subproperties so standard queries still find them |
