@@ -15,11 +15,14 @@ from __future__ import annotations
 
 import shutil
 import functools
+import io
 import os
 import sys
 import tempfile
+from contextlib import redirect_stdout
 from pathlib import Path
 from typing import get_args
+from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
@@ -94,6 +97,24 @@ def _cfg(prompts_dir: Path = PROMPTS, variant: str = "default") -> Config:
 
 
 # ── the committed contract is the generated one ──────────────────────────
+
+
+def test_contract_write_paths():
+    """The graph and the generated prompts need not share a checkout."""
+    with tempfile.TemporaryDirectory() as tmp:
+        root = Path(tmp).resolve() / "graph"
+        local = Path("extract") / "prompts"
+        external = root.parent / "prompts"
+        for prompts, shown in ((root / local, local), (external, external)):
+            prompts.mkdir(parents=True)
+            args = cli.build_parser().parse_args([
+                "contract", "--write", "--root", str(root), "--prompts-dir", str(prompts)])
+            output = io.StringIO()
+            with patch.object(contract, "generated", return_value={"example.md": "example"}), redirect_stdout(output):
+                assert cli.cmd_contract(args) == 0
+            written = prompts / contract.CONTRACT_DIR / "example.md"
+            assert written.read_text(encoding="utf-8") == "example"
+            assert f"wrote {shown / contract.CONTRACT_DIR / 'example.md'}" in output.getvalue()
 
 
 @needs_corpus

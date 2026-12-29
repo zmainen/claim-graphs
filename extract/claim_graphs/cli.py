@@ -679,7 +679,9 @@ def cmd_contract(args: argparse.Namespace) -> int:
     cfg = _cfg(args)
     if args.write:
         for p in write(cfg.prompts_dir, cfg.root):
-            print(f"  wrote {p.relative_to(cfg.root)}")
+            # The prompts can live in a separate checkout from the graph.
+            display = p.relative_to(cfg.root) if p.is_relative_to(cfg.root) else p
+            print(f"  wrote {display}")
     stale = check(cfg.prompts_dir, cfg.root)
     if stale:
         print(f"error: extract/prompts/{CONTRACT_DIR}/ is not what its sources generate: "
